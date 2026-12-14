@@ -1,0 +1,6 @@
+title: Ethan Wang
+description: Notes on data engineering, Apache Iceberg and AI agents that touch databases
+theme: jekyll-theme-primer
+markdown: kramdown
+kramdown:
+  input: GFM
