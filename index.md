@@ -9,6 +9,9 @@ testing whether AI agents can be trusted with databases.
 
 ## Writing
 
+- **[Write it, read it back, compare: four round-trip bugs in dbt-duckdb](dbt-duckdb-round-trip)**
+  (December 2026). A date that moved by a month, a decimal that became text, and values
+  under the wrong column names.
 - **[`WHERE f = 0.1` returned zero rows: a file-pruning bug in PyIceberg](pyiceberg-float-pruning)**
   (December 2026). A 32-bit bound, a 64-bit literal, and a file that was skipped
   without an error.
