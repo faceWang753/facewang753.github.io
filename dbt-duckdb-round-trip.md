@@ -20,11 +20,13 @@ led to, turned up four cases where the answer was no.
 
 ## 1. The date that moved
 
+{% raw %}
 ```sql
 {{ config(materialized='external', format='json',
           options={'dateformat': '%m-%d-%Y'}) }}
 select date '2026-02-01' as d
 ```
+{% endraw %}
 
 The file holds `"02-01-2026"`. The view was created without the format, so DuckDB had
 to detect one. It read the text as day first: January 2.
@@ -36,12 +38,14 @@ because the next date function complains. The first one produces a valid, wrong 
 
 ## 2. The decimal that became text
 
+{% raw %}
 ```sql
 {{ config(materialized='external', format='parquet',
           options={'partition_by': 'amount'}) }}
 select 1 as id, 1.50::decimal(10,2) as amount
 union all select 2, 2.25
 ```
+{% endraw %}
 
 `select sum(amount)` on this model failed: there is no `sum(VARCHAR)`.
 
