@@ -85,10 +85,16 @@ only a downstream model, and register a view over files that an earlier run wrot
 upstream model does not run, so there are no types to take, and the guessing is back.
 
 I reported this as [#1025](https://github.com/duckdb/dbt-duckdb/issues/1025). Another
-contributor has a fix in review
-([#1042](https://github.com/duckdb/dbt-duckdb/pull/1042)). I also wrote one, and only
+contributor, inanitynoupcase, fixed it in
+[#1042](https://github.com/duckdb/dbt-duckdb/pull/1042), merged on December 22. I also wrote one, and only
 noticed theirs after opening mine, so I closed mine and reviewed theirs. Check the open
 pull requests before you write the code.
+
+One thing from my attempt was useful in the review. The first version read the existing
+view's types with `DESCRIBE`, and DuckDB binds the view again to answer that. If the
+files behind the view are gone, for example after the model's location changed,
+`DESCRIBE` raises an IO error. `duckdb_columns()` returns the stored types without
+touching the files, and the merged fix uses it.
 
 ## What the four have in common
 
@@ -149,5 +155,5 @@ name alone fixed it, in the same pull request.
 Correcting a type is a behaviour change. Something downstream may have been relying on
 the wrong type.
 
-*The three merged fixes are on dbt-duckdb's main branch. The latest release when I
+*All four fixes are on dbt-duckdb's main branch, three of them mine. The latest release when I
 wrote this, 1.12.0, came out before they were merged.*
